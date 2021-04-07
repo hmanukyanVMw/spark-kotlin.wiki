@@ -3,7 +3,8 @@
 var - create variable
 val - create constant variable
 
-val question:Question = Question() //create object in class Question,notice Kotlin not have new keyboard
+val question:Question = Question() //create object in class Question, notice Kotlin not have new keyboard
+
 val Answer:String? = null // ? allow to initialize with null
 
 ***Object Oriented part 
