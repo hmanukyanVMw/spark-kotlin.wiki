@@ -13,19 +13,23 @@ In Kotlin by default functions, Packages and Classes are public
 Constructor initializer
 
 example1
+
+<pre><code>
 open class Person(name:String) {
     val name: String  
        init: {
        this.name = name
     }
 } 
-***
-
-
+</code></pre>
 example2
+
+<pre><code>
 open class Person(name:String) {
     val name = name 
 } 
+
+</code></pre>
 
 
 * Secondary Constructor
