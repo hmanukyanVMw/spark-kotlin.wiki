@@ -1,4 +1,4 @@
-* Welcome to learn Kotlin wiki!
+Welcome to learn Kotlin wiki!
 
   var - create variable
   val - create constant variable
