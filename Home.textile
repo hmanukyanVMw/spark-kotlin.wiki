@@ -34,8 +34,8 @@ open class Person(name:String) {
 
 * Secondary Constructor
 <pre><code>
- class Person(_name: String) {
-     constructor(name:String, age: Int) : this(name) 
+ class Student(_name: String): Person {
+     constructor(name:String, age: Int) : super(name) 
   }
 </code></pre>
 
