@@ -7,3 +7,6 @@ Strategy pattern:
      calculateResult(1, 2) {s -> print(s) }
 
       
+Here is the Fibonacci code example with Java-like realization and with the Strategy pattern realization
+
+
