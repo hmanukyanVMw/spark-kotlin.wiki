@@ -1,13 +1,13 @@
-*Welcome to learn Kotlin wiki!
+* Welcome to learn Kotlin wiki!
 
- var - create variable
- val - create constant variable
+  var - create variable
+  val - create constant variable
 
- val question:Question = Question() //create object in class Question, notice Kotlin not have new keyboard
+  val question:Question = Question() //create object in class Question, notice Kotlin not have new keyboard
 
- val Answer:String? = null // ? allow to initialize with null
+  val Answer:String? = null // ? allow to initialize with null
 
-*Object Oriented part 
+* Object-Oriented part 
 In Kotlin by default functions, Packages and Classes are public
 
 Constructor initializer
