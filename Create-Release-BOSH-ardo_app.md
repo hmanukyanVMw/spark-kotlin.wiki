@@ -24,7 +24,7 @@
     Includes a start command and a stop command.
     Is an ERB template stored in the templates directory for the relevant job.
 
-    The control script for the web_ui job looks like this(vim bosh-tutorial-deployment/jobs/web_ui/templates/ctl.erb):
+    The control script for the web_ui job looks like this(vim jobs/web_ui/templates/ctl.erb):
     
     `#!/bin/bash
 
@@ -62,13 +62,42 @@ case $1 in
 
 esac
 `
--The monit file for the web_ui job looks like this(vim bosh-tutorial-deployment/jobs/web_ui/monit):
+-The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
 `check process web_ui
   with pidfile /var/vcap/sys/run/web_ui/pid
   start program "/var/vcap/jobs/web_ui/bin/ctl start"
   stop program "/var/vcap/jobs/web_ui/bin/ctl stop"
   group vcap
 `
+-The spec file for the web_ui job looks like this(vim jobs/web_ui/spec):
+`---
+name: web_ui
+templates:
+  ctl.erb: bin/ctl
+packages:
+- ardo_app
+- ruby_1.9.3
+properties:
+  port:
+    description: Port that web_ui app listens on
+    default: 80
+`
+
+Step 3: Create Package Skeletons
+Packages give BOSH the information needed to prepare the binaries and dependencies for your jobs.
+In our example, we run this command three times. Starting from the bottom of the dependency graph, we run it for libyaml_0.1.4, ruby_1.9.3, and ardo_app.
+Create package skeletons starting from the bottom of your dependency graph.
+`bosh generate-package <dependency_name>`
+In our example run
+bosh generate-package libyaml_0.1.4
+bosh generate-package ruby_1.9.3
+bosh generate-package ardo_app
+
+ 
+
+
+
+
 
 
 
