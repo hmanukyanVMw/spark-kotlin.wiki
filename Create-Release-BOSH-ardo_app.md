@@ -1,0 +1,86 @@
+[Create Release BOSH ardo_app](https://bosh.io/docs/create-release/)
+- 
+- Notes / tips
+    - To create the release directory, navigate into the workspace where you want the release to be, and run the command
+       `bosh init-release --dir bosh-tutorial-deployment --git`
+       --git option is additional, it's for initializing a git repository.  
+    You can download the ardo_app from [here](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2). Download zip file and unzip inside src directory.
+    You need need to pack gems manually for further usage: 
+     `cd src/ardo_app/
+      bundle package`
+    It generates vendor package
+  
+    Step 1: Create Job Skeletons
+    For each job, create a job skeleton:
+    bosh generate-job <job_name>
+    In our example <job_name> is a web_ui  use command bosh generate-job web_ui.
+
+    -Create control scripts¶
+
+    
+    Every job needs a way to start and stop. You provide that by writing a control script and updating the monit file.
+
+    The control script:
+    Includes a start command and a stop command.
+    Is an ERB template stored in the templates directory for the relevant job.
+
+    The control script for the web_ui job looks like this(vim bosh-tutorial-deployment/jobs/web_ui/templates/ctl.erb):
+    
+    `#!/bin/bash
+
+RUN_DIR=/var/vcap/sys/run/web_ui
+LOG_DIR=/var/vcap/sys/log/web_ui
+PIDFILE=${RUN_DIR}/pid
+
+case $1 in
+
+  start)
+    mkdir -p $RUN_DIR $LOG_DIR
+    chown -R vcap:vcap $RUN_DIR $LOG_DIR
+
+    echo $$ > $PIDFILE
+
+    cd /var/vcap/packages/ardo_app
+
+    export PATH=/var/vcap/packages/ruby_1.9.3/bin:$PATH
+
+    exec /var/vcap/packages/ruby_1.9.3/bin/bundle exec \
+      rackup -p <%= p('port') %> \
+      >>  $LOG_DIR/web_ui.stdout.log \
+      2>> $LOG_DIR/web_ui.stderr.log
+
+    ;;
+
+  stop)
+    kill -9 `cat $PIDFILE`
+    rm -f $PIDFILE
+
+    ;;
+
+  *)
+    echo "Usage: ctl {start|stop}" ;;
+
+esac
+`
+-The monit file for the web_ui job looks like this(vim bosh-tutorial-deployment/jobs/web_ui/monit):
+`check process web_ui
+  with pidfile /var/vcap/sys/run/web_ui/pid
+  start program "/var/vcap/jobs/web_ui/bin/ctl start"
+  stop program "/var/vcap/jobs/web_ui/bin/ctl stop"
+  group vcap
+`
+
+
+
+
+ 
+
+
+ 
+
+
+
+       
+
+ 
+     
