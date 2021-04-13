@@ -1,32 +1,13 @@
 [Create Release BOSH ardo_app](https://bosh.io/docs/create-release/)
 - 
 - Notes / tips
-    - To create the release directory, navigate into the workspace where you want the release to be, and run the command
-       `bosh init-release --dir bosh-tutorial-deployment --git`
+    - To create the release directory, navigate into the workspace where you want t* he release to be, and run the command
+       <pre><code>bosh init-release --dir bosh-tutorial-deployment --git</code></pre>
        --git option is additional, it's for initializing a git repository.  
-    You can download the ardo_app from [here](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2). Download zip file and unzip inside src directory.
-    You need need to pack gems manually for further usage: 
-     `cd src/ardo_app/
-      bundle package`
-    It generates vendor package
-  
-    Step 1: Create Job Skeletons
-    For each job, create a job skeleton:
-    bosh generate-job <job_name>
-    In our example <job_name> is a web_ui  use command bosh generate-job web_ui.
-
-    -Create control scripts¶
-
-    
-    Every job needs a way to start and stop. You provide that by writing a control script and updating the monit file.
-
-    The control script:
-    Includes a start command and a stop command.
-    Is an ERB template stored in the templates directory for the relevant job.
-
-    The control script for the web_ui job looks like this(vim jobs/web_ui/templates/ctl.erb):
-    
-    `#!/bin/bash
+         You can download the ardo_app from [here](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2). Download the zip 
+          file and unzip inside src directory.
+           <pre><code>
+#!/bin/bash
 
 RUN_DIR=/var/vcap/sys/run/web_ui
 LOG_DIR=/var/vcap/sys/log/web_ui
@@ -60,8 +41,26 @@ case $1 in
   *)
     echo "Usage: ctl {start|stop}" ;;
 
-esac
-`
+esac</pre></code>
+
+    
+    Step 1: Create Job Skeletons
+    For each job, create a job skeleton:
+    bosh generate-job <job_name>
+    In our example <job_name> is a web_ui  use command bosh generate-job web_ui.
+
+    -Create control scripts
+
+    
+    Every job needs a way to start and stop. You provide that by writing a control script and updating the monit file.
+
+    The control script:
+    Includes a start command and a stop command.
+    Is an ERB template stored in the templates directory for the relevant job.
+
+    The control script for the web_ui job looks like this(vim jobs/web_ui/templates/ctl.erb):
+    
+
 -The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
 `check process web_ui
   with pidfile /var/vcap/sys/run/web_ui/pid
@@ -93,7 +92,10 @@ bosh generate-package libyaml_0.1.4
 bosh generate-package ruby_1.9.3
 bosh generate-package ardo_app
 
- 
+     You need need to pack gems manually for further usage: 
+     `cd src/ardo_app/
+      bundle package`
+    It generates vendor package
 
 
 
