@@ -113,7 +113,7 @@
         - Without using pre_packaging for our ardo_app we need to pack gems manually for further usage:
           <pre><code>cd src/ardo_app
           bundle package</code></pre>
-    
+        
         - Update the spec for each package. Refer to the example specs below for guidance.
           - Example libyaml package spec(`vim packages/libyaml_0.1.4/spec`)
               <pre>
@@ -149,7 +149,70 @@
                 files:
                 - ardo_app/**/*</code>
               </pre>
-        
+          
+        - Update your packaging scripts. Refer to the example specs below for guidance.
+          - Example libyaml packaging script(`vim packages/libyaml_0.1.4/packaging`)
+              <pre>
+                <code>set -e -x
+                tar xzf libyaml_0.1.4/yaml-0.1.4.tar.gz
+                pushd yaml-0.1.4
+                ./configure --prefix=${BOSH_INSTALL_TARGET}
+                
+                make
+                make install
+                popd</code>
+              </pre>  
+          - Example Ruby packaging script(`vim packages/ruby_1.9.3/packaging`)
+              <pre>
+                <code>
+                set -e -x
+                
+                tar xzf ruby_1.9.3/ruby-1.9.3-p484.tar.gz
+                pushd ruby-1.9.3-p484
+                ./configure \
+                --prefix=${BOSH_INSTALL_TARGET} \
+                --disable-install-doc \
+                --with-opt-dir=/var/vcap/packages/libyaml_0.1.4
+                
+                make
+                make install
+                popd
+                
+                tar zxvf ruby_1.9.3/rubygems-1.8.24.tgz
+                pushd rubygems-1.8.24
+                ${BOSH_INSTALL_TARGET}/bin/ruby setup.rb
+                popd
+                
+                ${BOSH_INSTALL_TARGET}/bin/gem install ruby_1.9.3/bundler-1.2.1.gem --no-ri --no-rdoc</code>
+              </pre>  
+          - Example ardo_app packaging script(`vim packages/ardo_app/packaging`)
+              <pre>
+                <code>set -e -x
+                
+                cp -a ardo_app/* ${BOSH_INSTALL_TARGET}
+                
+                cd ${BOSH_INSTALL_TARGET}
+                
+                /var/vcap/packages/ruby_1.9.3/bin/bundle install \
+                --local \
+                --deployment \
+                --without development test</code>
+              </pre>
+    - Step 4: Add Blobs
+      - When creating a release, you will likely use a source code repository. But releases often use tar files or other binaries, also known as blobs.
+      - Download all the binary from the official location and make sure the file hash matches.
+      - Here is a all files which you need to download
+        - [ruby-1.9.3-p484.tar.gz](http://cache.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p484.tar.gz)  
+        - [rubygems-1.8.24.tgz](http://production.cf.rubygems.org/rubygems/rubygems-1.8.24.tgz)
+        - [bundler-1.2.1.gem](https://rubygems.org/downloads/bundler-1.2.1.gem)
+        - [yaml-0.1.4.tar.gz](http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
+       
+        - Inform BOSH where blobs are
+    
+    
+    
+    
+
 
     
 
