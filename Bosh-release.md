@@ -82,7 +82,7 @@
                   description: Port that web_ui app listens on
                   default: 80 </pre></code>
 
-    - Step 3: Create Package Skeletons
+    - Step 2: Create Package Skeletons
         - Packages give BOSH the information needed to prepare the binaries and dependencies for your jobs.
           In our example, we run this command three times. Starting from the bottom of the dependency graph, we run it for libyaml_0.1.4, ruby_1.9.3, and ardo_app.
           Create package skeletons starting from the bottom of your dependency graph.
@@ -198,7 +198,7 @@
                   --deployment \
                   --without development test</code>
                 </pre>
-    - Step 4: Add Blobs
+    - Step 3: Add Blobs
         - When creating a release, you will likely use a source code repository. But releases often use tar files or other binaries, also known as blobs.
         - Download all the binary from the official location and make sure the file hash matches.
         - Here is a all files which you need to download
@@ -216,19 +216,109 @@
                   bosh add-blob ~/Downloads/rubygems-1.8.24.tgz ruby_1.9.3/rubygems-1.8.24.tgz
                   bosh add-blob ~/Downloads/bundler-1.2.1.gem ruby_1.9.3/bundler-1.2.1.gem</code>
                   </pre>
+        - In the config directory, you record the information BOSH needs about the blobstore:
+            - The final.yml file names the blobstore and declares its type, which is either local or one of several other types that specify blobstore providers.
+            - The private.yml file specifies the blobstore path, along with a secret.
+            - The config directory also contains two files whose content is automatically generated: the blobs.yml file and the dev.yml file.
+            - Example final.yml(`vim config/final.yml`):
+              <pre><code>
+                  ---
+                  name: ardo_app
+                  blobstore:
+                  provider: local
+                  options:
+                  blobstore_path: /tmp/ardo-blobs</code>
+              </pre>
+            - Example private.yml(`vim config/private.yml`):
+              <pre><code>
+                  ---
+                  blobstore_secret: 'does-not-matter'
+                  blobstore:
+                  local:
+                  blobstore_path: /tmp/ardo-blobs
+                  </code>
+              </pre>
+    - Step 4: Create a Dev Release
+        - For the dev release, use the --force option with the bosh create-release command. This forces BOSH to use the local copies of our blobs.
+        - Without the --force option, BOSH requires blobs to be uploaded before you run bosh create-release. For a final release, we upload blobs, but not for a dev release.
+        - Create the dev release:
+            <pre><code>bosh create-release --force</code></pre>
+        - If BOSH is already pointing to a release, edit the BOSH deployment manifest. Otherwise, create a manifest.
+        - Simple manifest for ardo_app can be found [here](https://gist.github.com/fredwangwang/0dc9cd7d17013d497e57f15a1b99762e).
+          Download manifest file and move in project root directory
+        - View the release with tree:
+          <pre><code>$ tree .
+          .
+          ├── blobs
+          │   ├── libyaml_0.1.4
+          │   │   └── yaml-0.1.4.tar.gz
+          │   └── ruby_1.9.3
+          │       ├── bundler-1.2.1.gem
+          │       ├── ruby-1.9.3-p484.tar.gz
+          │       └── rubygems-1.8.24.tgz
+          ├── config
+          │   ├── blobs.yml
+          │   └── final.yml
+          ├── jobs
+          │   ├── web_ui
+          │      ├── monit
+          │      ├── spec
+          │      └── templates
+          │          └── ctl.erb
+          ├── manifest.yml
+          ├── packages
+          │   ├── ardo_app
+          │   │   ├── packaging
+          │   │   └── spec
+          │   ├── libyaml_0.1.4
+          │   │   ├── packaging
+          │   │   └── spec
+          │   └── ruby_1.9.3
+          │       ├── packaging
+          │       └── spec
+          └── src
+          └── ardo_app
+          ├── Gemfile
+          ├── Gemfile.lock
+          ├── app.rb
+          ├── config.ru
+          └── vendor
+          └── cache
+          ├── rack-1.5.1.gem
+          ├── rack-protection-1.3.2.gem
+          ├── sinatra-1.3.4.gem
+          └── tilt-1.3.3.gem
+          </code></pre>
 
-
-     
-
-
+    - Step 5: Deploying BOSH with create-env
+        - An environment consists of the Director and deployments that it orchestrates. First we need to deploy the Director which then would be able to manage other deployments.
+        - Choose your next step where to install the Director:
+            - On Local machine
+            - On AWS
+            - On Azure
+            - On Google
+            - On OpenStack
+            - On SoftLayer
+            - On vCloud
+            - On vSphere
+            - On Smith
+        - In our example we look to deploy with smith.
+        - You need to generate smith env. Go here and generate env.
+        - As you alrady have a smith envariment get envariment credentials
+          <pre><code>TOOLSMITHS_API_TOKEN=0c60a5d3-e1ee-496d-81d9-3f17470444f8 smith bosh -e smith_env_name</code></pre>  
+        - Past all exports in your terminal
+        - Know we need to update our `manifest.yml` file.
+            - replace with the name of azs defined in cloud-config (to view existing azs, do `bosh int <(bosh cloud-config) --path=/azs`)
+            - replace with the name of vm_types defined in cloud-config (to view available vm_types, do `bosh int <(bosh cloud-config) --path=/vm_types`)
+            - replace with the name of networks defined in cloud-config (to view available networks, do `bosh int <(bosh cloud-config) --path=/networks`)
+        - Know we can already upload the release
+          <pre><code>bosh upload-release</code></pre>  
+        - Assuming you are in the release directory, no path is needed with the above command.
+            - Deploy
+            <pre><code>bosh upload-release</code></pre>
+        > Once deployment finishes successfully, most likely you will not be able to access the ruby app you just deployed through the browser. 
+          It is because there is no firewall rule attached to the vms. You can attach a firewall rule to the vms, or just bosh ssh into the vms and run `curl localhost:<port>`
 
     
-    
-    
-    
-
-
-    
-
-
+        
 
