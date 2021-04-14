@@ -326,7 +326,7 @@
               <pre><code>culr localhost:8080
               culr localhost:8080/sigterm/SIGKILL
               </code></pre>
-            - With `sudo su` and `monit summary` commands you can check sigterm work.
+            - With `sudo su` and `monit summary` commands you can see ardo_app process is killed(make it fast because BOSH will again start the process automatically).
 
 - Useful references
     - [create-release ardo app](https://bosh.io/docs/create-release/)
