@@ -18,7 +18,7 @@
           Includes a start command and a stop command.
           Is an ERB template stored in the templates directory for the relevant job.
 
-            - The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
+            - The control script for the web_ui job looks like this(vim jobs/web_ui/templates/ctl.erb):
                <pre><code>#!/bin/bash
               
               RUN_DIR=/var/vcap/sys/run/web_ui
