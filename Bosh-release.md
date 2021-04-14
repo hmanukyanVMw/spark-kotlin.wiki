@@ -305,15 +305,17 @@
         - In our example we look to deploy with smith.
         - You need to generate smith env. Go here and generate env.
         - As you alrady have a smith envariment get envariment credentials
-          <pre><code>TOOLSMITHS_API_TOKEN=0c60a5d3-e1ee-496d-81d9-3f17470444f8 smith bosh -e smith_env_name</code></pre>  
+          <pre><code>TOOLSMITHS_API_TOKEN=0c60a5d3-e1ee-496d-81d9-3f17470444f8 smith bosh -e <smith_env_name></code></pre>  
         - Past all exports in your terminal
         - Know we need to update our `manifest.yml` file.
             - replace with the name of azs defined in cloud-config (to view existing azs, do `bosh int <(bosh cloud-config) --path=/azs`)
             - replace with the name of vm_types defined in cloud-config (to view available vm_types, do `bosh int <(bosh cloud-config) --path=/vm_types`)
             - replace with the name of networks defined in cloud-config (to view available networks, do `bosh int <(bosh cloud-config) --path=/networks`)
-        - Know we can already upload the release. Assuming you are in the release directory, no path is needed with the above command.
+        - Know we can already upload the release.
+          <pre><code>bosh upload-release</code></pre>
+        -Assuming you are in the release directory, no path is needed with the above command.
             - Deploy
-            <pre><code>bosh upload-release</code></pre>
+            <pre><code>bosh -d bosh-tutorial-deployment deploy <path-to-manifest.yml></code></pre>
         > Once deployment finishes successfully, most likely you will not be able to access the ruby app you just deployed through the browser. 
           It is because there is no firewall rule attached to the vms. You can attach a firewall rule to the vms, or just bosh ssh into the vms and run `curl localhost:<port>`
 
