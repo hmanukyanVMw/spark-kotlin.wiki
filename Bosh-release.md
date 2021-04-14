@@ -5,7 +5,7 @@
        <pre><code>bosh init-release --dir bosh-tutorial-deployment --git</code></pre>
       --git option is additional, it's for initializing a git repository.  
       You can download the ardo_app from [here](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2). Download the zip
-      file and unzip inside src directory and rename to ardo_app.
+      file and unzip inside the `src` directory and rename to ardo_app.
 
     - Step 1: Create Job Skeletons
       For each job, create a job skeleton:
@@ -108,7 +108,7 @@
             └── spec</pre></code>    
 
           > Notes    
-          Use of the pre_packaging file is not recommended, and is not discussed in this tutorial.
+          Use of the pre_packaging file is not recommended and is not discussed in this tutorial.
 
         - Without using pre_packaging for our ardo_app we need to pack gems manually for further usage:
           <pre><code>cd src/ardo_app
@@ -245,7 +245,7 @@
             <pre><code>bosh create-release --force</code></pre>
         - If BOSH is already pointing to a release, edit the BOSH deployment manifest. Otherwise, create a manifest.
         - Simple manifest for ardo_app can be found [here](https://gist.github.com/fredwangwang/0dc9cd7d17013d497e57f15a1b99762e).
-          Download manifest file and move in project root directory
+          Download manifest file and move in the project root directory
         - View the release with tree:
           <pre><code>$ tree .
           .
@@ -313,12 +313,27 @@
             - replace with the name of networks defined in cloud-config (to view available networks, do `bosh int <(bosh cloud-config) --path=/networks`)
         - Know we can already upload the release.
           <pre><code>bosh upload-release</code></pre>
-        -Assuming you are in the release directory, no path is needed with the above command.
+        - Assuming you are in the release directory, no path is needed with the above command.
             - Deploy
             <pre><code>bosh -d bosh-tutorial-deployment deploy <path-to-manifest.yml></code></pre>
-        > Once deployment finishes successfully, most likely you will not be able to access the ruby app you just deployed through the browser. 
-          It is because there is no firewall rule attached to the vms. You can attach a firewall rule to the vms, or just bosh ssh into the vms and run `curl localhost:<port>`
+      > Once deployment finishes successfully, most likely you will not be able to access the ruby app you just deployed through the browser.
+      It is because there is no firewall rule attached to the vms. You can attach a firewall rule to the vms, or just bosh ssh into the vms and run `curl localhost:<port>`
 
-    
-        
+        - For testing our application you need ssh one of the jobs vm
+            - Run command for getting `bosh -d bosh-tutorial-deployment vms` vms info, get the web_ui/<vm_id> from output
+              <pre><code>bosh -d bosh-tutorial-deployment ssh web_ui/vm-id</code></pre>
+            - Do culr requests for checking
+              <pre><code>culr localhost:8080
+              culr localhost:8080/sigterm/SIGKILL
+              </code></pre>
+            - With `sudo su` and `monit summary` commands you can check sigterm work.
 
+- Useful references
+    - [ardo app](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2) 
+    - [yaml-0.1.4.tar.gz](http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
+    - [ruby-1.9.3-p484.tar.gz](http://cache.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p484.tar.gz)
+    - [rubygems-1.8.24.tgz](http://production.cf.rubygems.org/rubygems/rubygems-1.8.24.tgz)
+    - [bundler-1.2.1.gem](https://rubygems.org/downloads/bundler-1.2.1.gem)
+    - [manifest.yml](https://gist.github.com/fredwangwang/0dc9cd7d17013d497e57f15a1b99762e)
+    - [create smith environment](https://rubygems.org/downloads/bundler-1.2.1.gem)
+    - [BOSH deployments](https://bosh.io/docs/init/)
