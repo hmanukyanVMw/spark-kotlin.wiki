@@ -20,17 +20,17 @@
 
             - The control script for the web_ui job looks like this(vim jobs/web_ui/templates/ctl.erb):
                <pre><code>#!/bin/bash
-              
+
               RUN_DIR=/var/vcap/sys/run/web_ui
               LOG_DIR=/var/vcap/sys/log/web_ui
               PIDFILE=${RUN_DIR}/pid
-        
+
               case $1 in
-        
+
               start)
               mkdir -p $RUN_DIR $LOG_DIR
               chown -R vcap:vcap $RUN_DIR $LOG_DIR
-        
+
                     echo $$ > $PIDFILE
                 
                     cd /var/vcap/packages/ardo_app
@@ -43,32 +43,44 @@
                       2>> $LOG_DIR/web_ui.stderr.log
                 
                     ;;
-        
+
               stop)
               kill -9 `cat $PIDFILE`
               rm -f $PIDFILE
-        
+
                     ;;
-        
+
               *)
               echo "Usage: ctl {start|stop}" ;;
-        
+
               esac
               </pre></code>
             - The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
-           
-            <pre><code>
-            ---	
-            name: web_ui
-            templates:
-            ctl.erb: bin/ctl
-            packages:
-            - ardo_app
-            - ruby_1.9.3
-              properties:
-              port:
-              description: Port that web_ui app listens on
-              default: 80 </pre></code>
+
+                <pre><code>
+                ---	
+                name: web_ui
+                templates:
+                ctl.erb: bin/ctl
+                packages:
+                - ardo_app
+                - ruby_1.9.3
+                  properties:
+                  port:
+                  description: Port that web_ui app listens on
+                  default: 80 </pre></code>
+            - The templates block of the updated spec files for the example jobs look like this:(vim /jobs/web_ui/spec):
+                <pre><code>  ---	
+                name: web_ui
+                templates:
+                ctl.erb: bin/ctl
+                packages:
+                - ardo_app
+                - ruby_1.9.3
+                  properties:
+                  port:
+                  description: Port that web_ui app listens on
+                  default: 80 </pre></code>
 
     - Step 3: Create Package Skeletons
         - Packages give BOSH the information needed to prepare the binaries and dependencies for your jobs.
