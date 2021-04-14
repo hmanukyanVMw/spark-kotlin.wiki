@@ -69,7 +69,7 @@
                   port:
                   description: Port that web_ui app listens on
                   default: 80 </pre></code>
-            - The templates block of the updated spec files for the example jobs look like this:(vim jobs/web_ui/spec):
+            - The templates block of the updated spec files for the example jobs look like this:(vim /jobs/web_ui/spec):
                 <pre><code>  ---	
                 name: web_ui
                 templates:
@@ -91,5 +91,29 @@
           <pre><code>bosh generate-package libyaml_0.1.4
           bosh generate-package ruby_1.9.3
           bosh generate-package ardo_app</pre></code>
+          
+        - View the package skeletons with `tree`:
+            <pre><code>packages
+            ├── ardo_app
+            │   ├── packaging
+            │   ├── pre_packaging
+            │   └── spec
+            ├── libyaml_0.1.4
+            │   ├── packaging
+            │   ├── pre_packaging
+            │   └── spec
+            └── ruby_1.9.3
+            ├── packaging
+            ├── pre_packaging
+            └── spec</pre></code>    
+            
+            > Notes    
+            Use of the pre_packaging file is not recommended, and is not discussed in this tutorial.
+              
+        - Without using pre_packaging for our ardo_app we need to pack gems manually for further usage:
+          <pre><code>cd src/ardo_app
+          bundle package</code></pre>
+    
+
 
 
