@@ -202,13 +202,26 @@
         - When creating a release, you will likely use a source code repository. But releases often use tar files or other binaries, also known as blobs.
         - Download all the binary from the official location and make sure the file hash matches.
         - Here is a all files which you need to download
+            - [yaml-0.1.4.tar.gz](http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
             - [ruby-1.9.3-p484.tar.gz](http://cache.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p484.tar.gz)
             - [rubygems-1.8.24.tgz](http://production.cf.rubygems.org/rubygems/rubygems-1.8.24.tgz)
             - [bundler-1.2.1.gem](https://rubygems.org/downloads/bundler-1.2.1.gem)
-            - [yaml-0.1.4.tar.gz](http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
-            - http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
+        - Inform BOSH where blobs are
+            - Those files are blobs, and now you need the paths to the downloaded blobs on your local system.
+                - Go through all your packages and make a list of local paths to the blobs you downloaded. Now you are ready to inform BOSH about these blobs.
+                - If you downloaded the blob, its local path might be ~/Downloads. And For each blob, run:
+                  <pre>
+                  <code>bosh add-blob ~/Downloads/yaml-0.1.4.tar.gz libyaml_0.1.4/yaml-0.1.4.tar.gz
+                  bosh add-blob ~/Downloads/ruby-1.9.3-p484.tar.gz ruby_1.9.3/ruby-1.9.3-p484.tar.gz
+                  bosh add-blob ~/Downloads/rubygems-1.8.24.tgz ruby_1.9.3/rubygems-1.8.24.tgz
+                  bosh add-blob ~/Downloads/bundler-1.2.1.gem ruby_1.9.3/bundler-1.2.1.gem</code>
+                  </pre>
 
-            - Inform BOSH where blobs are
+
+     
+
+
+
     
     
     
