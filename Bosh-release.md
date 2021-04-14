@@ -69,7 +69,7 @@
                   port:
                   description: Port that web_ui app listens on
                   default: 80 </pre></code>
-            - The templates block of the updated spec files for the example jobs look like this:(vim /jobs/web_ui/spec):
+            - The templates block of the updated spec files for the example jobs look like this:(vim jobs/web_ui/spec):
                 <pre><code>  ---	
                 name: web_ui
                 templates:
