@@ -1,62 +1,83 @@
 [Create Release BOSH ardo_app](https://bosh.io/docs/create-release/)
-- 
-- Notes / tips
+
+- Instructions for run
     - To create the release directory, navigate into the workspace where you want t* he release to be, and run the command
        <pre><code>bosh init-release --dir bosh-tutorial-deployment --git</code></pre>
       --git option is additional, it's for initializing a git repository.  
       You can download the ardo_app from [here](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2). Download the zip
-      file and unzip inside src directory.
-      <pre><code>
-        #!/bin/bash
-        
-        RUN_DIR=/var/vcap/sys/run/web_ui
-        LOG_DIR=/var/vcap/sys/log/web_ui
-        PIDFILE=${RUN_DIR}/pid
-        
-        case $1 in
-        
-        start)
-        mkdir -p $RUN_DIR $LOG_DIR
-        chown -R vcap:vcap $RUN_DIR $LOG_DIR
-        
-            echo $$ > $PIDFILE
-        
-            cd /var/vcap/packages/ardo_app
-        
-            export PATH=/var/vcap/packages/ruby_1.9.3/bin:$PATH
-        
-            exec /var/vcap/packages/ruby_1.9.3/bin/bundle exec \
-              rackup -p <%= p('port') %> \
-              >>  $LOG_DIR/web_ui.stdout.log \
-              2>> $LOG_DIR/web_ui.stderr.log
-        
-            ;;
-        
-        stop)
-        kill -9 `cat $PIDFILE`
-        rm -f $PIDFILE
-        
-            ;;
+      file and unzip inside src directory and rename to ardo_app.
 
-        *)
-        echo "Usage: ctl {start|stop}" ;;
+    - Step 1: Create Job Skeletons
+      For each job, create a job skeleton:
+      bosh generate-job <job_name>
+      In our example <job_name> is a web_ui  use command bosh generate-job web_ui.
+
+        - Create control scripts
+          Every job needs a way to start and stop. You provide that by writing a control script and updating the monit file.
+          The control script:
+          Includes a start command and a stop command.
+          Is an ERB template stored in the templates directory for the relevant job.
+
+            - The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
+               <pre><code>#!/bin/bash
+              
+              RUN_DIR=/var/vcap/sys/run/web_ui
+              LOG_DIR=/var/vcap/sys/log/web_ui
+              PIDFILE=${RUN_DIR}/pid
         
-        esac
-      </pre></code>
+              case $1 in
+        
+              start)
+              mkdir -p $RUN_DIR $LOG_DIR
+              chown -R vcap:vcap $RUN_DIR $LOG_DIR
+        
+                    echo $$ > $PIDFILE
+                
+                    cd /var/vcap/packages/ardo_app
+                
+                    export PATH=/var/vcap/packages/ruby_1.9.3/bin:$PATH
+                
+                    exec /var/vcap/packages/ruby_1.9.3/bin/bundle exec \
+                      rackup -p <%= p('port') %> \
+                      >>  $LOG_DIR/web_ui.stdout.log \
+                      2>> $LOG_DIR/web_ui.stderr.log
+                
+                    ;;
+        
+              stop)
+              kill -9 `cat $PIDFILE`
+              rm -f $PIDFILE
+        
+                    ;;
+        
+              *)
+              echo "Usage: ctl {start|stop}" ;;
+        
+              esac
+              </pre></code>
+            - The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
+           
+            <pre><code>
+            ---	
+            name: web_ui
+            templates:
+            ctl.erb: bin/ctl
+            packages:
+            - ardo_app
+            - ruby_1.9.3
+              properties:
+              port:
+              description: Port that web_ui app listens on
+              default: 80 </pre></code>
 
-  - Step 1: Create Job Skeletons
-        For each job, create a job skeleton:
-        bosh generate-job <job_name>
-        In our example <job_name> is a web_ui  use command bosh generate-job web_ui.
-
-    -Create control scripts
-        Every job needs a way to start and stop. You provide that by writing a control script and updating the monit file.
-        The control script:
-        Includes a start command and a stop command.
-        Is an ERB template stored in the templates directory for the relevant job.
-            -The monit file for the web_ui job looks like this(vim jobs/web_ui/monit):
-
-    
-    
+    - Step 3: Create Package Skeletons
+        - Packages give BOSH the information needed to prepare the binaries and dependencies for your jobs.
+          In our example, we run this command three times. Starting from the bottom of the dependency graph, we run it for libyaml_0.1.4, ruby_1.9.3, and ardo_app.
+          Create package skeletons starting from the bottom of your dependency graph.
+          `bosh generate-package <dependency_name>`
+          For our example run
+          <pre><code>bosh generate-package libyaml_0.1.4
+          bosh generate-package ruby_1.9.3
+          bosh generate-package ardo_app</pre></code>
 
 
