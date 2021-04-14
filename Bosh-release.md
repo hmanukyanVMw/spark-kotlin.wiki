@@ -311,9 +311,7 @@
             - replace with the name of azs defined in cloud-config (to view existing azs, do `bosh int <(bosh cloud-config) --path=/azs`)
             - replace with the name of vm_types defined in cloud-config (to view available vm_types, do `bosh int <(bosh cloud-config) --path=/vm_types`)
             - replace with the name of networks defined in cloud-config (to view available networks, do `bosh int <(bosh cloud-config) --path=/networks`)
-        - Know we can already upload the release
-          <pre><code>bosh upload-release</code></pre>  
-        - Assuming you are in the release directory, no path is needed with the above command.
+        - Know we can already upload the release. Assuming you are in the release directory, no path is needed with the above command.
             - Deploy
             <pre><code>bosh upload-release</code></pre>
         > Once deployment finishes successfully, most likely you will not be able to access the ruby app you just deployed through the browser. 
