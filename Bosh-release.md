@@ -91,7 +91,7 @@
           <pre><code>bosh generate-package libyaml_0.1.4
           bosh generate-package ruby_1.9.3
           bosh generate-package ardo_app</pre></code>
-          
+
         - View the package skeletons with `tree`:
             <pre><code>packages
             ├── ardo_app
@@ -106,13 +106,51 @@
             ├── packaging
             ├── pre_packaging
             └── spec</pre></code>    
-            
-            > Notes    
-            Use of the pre_packaging file is not recommended, and is not discussed in this tutorial.
-              
+
+          > Notes    
+          Use of the pre_packaging file is not recommended, and is not discussed in this tutorial.
+
         - Without using pre_packaging for our ardo_app we need to pack gems manually for further usage:
           <pre><code>cd src/ardo_app
           bundle package</code></pre>
+    
+        - Update the spec for each package. Refer to the example specs below for guidance.
+          - Example libyaml package spec(`vim packages/libyaml_0.1.4/spec`)
+              <pre>
+                <code>---
+                name: libyaml_0.1.4
+                
+                dependencies: []
+                
+                files:
+                - libyaml_0.1.4/yaml-0.1.4.tar.gz # From http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz</code>
+              </pre>  
+          - Example Ruby package spec(`vim packages/ruby_1.9.3/spec`)
+              <pre>
+                <code>---
+                name: ruby_1.9.3
+            
+                dependencies:
+                - libyaml_0.1.4
+            
+                files:
+                - ruby_1.9.3/ruby-1.9.3-p484.tar.gz # http://cache.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p484.tar.gz
+                - ruby_1.9.3/rubygems-1.8.24.tgz    # http://production.cf.rubygems.org/rubygems/rubygems-1.8.24.tgz
+                - ruby_1.9.3/bundler-1.2.1.gem</code>
+              </pre>  
+          - Example ardo_app package spec(`vim packages/ardo_app/spec`)
+              <pre>
+                <code>---
+                name: ardo_app
+                
+                dependencies:
+                - ruby_1.9.3
+                
+                files:
+                - ardo_app/**/*</code>
+              </pre>
+        
+
     
 
 
