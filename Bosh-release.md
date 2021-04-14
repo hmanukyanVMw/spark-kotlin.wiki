@@ -331,10 +331,10 @@
 - Useful references
     - [create-release ardo app](https://bosh.io/docs/create-release/)
     - [create smith environment](https://github.com/pivotal-cf/TAS-LTS/wiki/Ops-Manager-and-Tiles)
+    - [BOSH deployments](https://bosh.io/docs/init/)
     - [ardo app](https://gist.github.com/antonsoroko/974924e0692aa2171229dafa5f2561b2) 
     - [yaml-0.1.4.tar.gz](http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz)
     - [ruby-1.9.3-p484.tar.gz](http://cache.ruby-lang.org/pub/ruby/1.9/ruby-1.9.3-p484.tar.gz)
     - [rubygems-1.8.24.tgz](http://production.cf.rubygems.org/rubygems/rubygems-1.8.24.tgz)
     - [bundler-1.2.1.gem](https://rubygems.org/downloads/bundler-1.2.1.gem)
     - [manifest.yml](https://gist.github.com/fredwangwang/0dc9cd7d17013d497e57f15a1b99762e)
-    - [BOSH deployments](https://bosh.io/docs/init/)
